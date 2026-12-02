@@ -1,0 +1,105 @@
+TIMING:
+  t0: 2025/08/05/14
+DOMAIN:
+  N:
+  - 256
+  - 256
+  - null
+  L:
+  - null
+  - null
+  - 5000
+  d:
+  - 2000
+  - 2000
+  - 25
+  c:
+  - 3.875
+  - 52.25
+  boundary_nopert_corridor:
+    xy: 8
+    z: 1
+RUN:
+  dt_spinup: 14400s
+  n_members: 10
+  plusminus_members: true
+  MICROPHYSICS: true
+ASSIMILATION:
+  iassim: 1
+  n_cycles: 6
+  dt_cycle: 1800s
+  dt_pred: 1800s
+  LETKF:
+    loc_radius: 50000
+    loc_vertical: 300
+    inflation: 1.1
+    mode_4d_3d: 4d
+    state_vars:
+    - u
+    - v
+    rtpp: 0.75
+    DOMAIN:
+      x_subdomain_isel:
+      - 64
+      - 192
+      y_subdomain_isel:
+      - 76
+      - 204
+      z_subdomain_isel:
+      - 0
+      - 20
+  OBSERVATIONS:
+    R2: 0.5
+    assimilation_stations:
+    - K13A
+    - HKWB
+    - HKN
+    - BSB
+    - EPL
+    - LEG
+    - CBW
+    validation_stations:
+    - HKWA
+    - HKZA
+    - HKZB
+    - BSA
+  STATSIMDATA:
+    dtav: 15
+    dtwrite: 300
+    var: u[:,:,:], v[:,:,:]
+ENSEMBLE_GENERATION:
+  ensgen_method: BV
+  PERTURBATION:
+    pert_values:
+      u: 0.5
+      v: 0.5
+      Thl: 0.3
+      qt: 0.00075
+  BV:
+    dt_cycle: 1800s
+    n_cycles: 8
+    norm: rms_per_variable
+    random_control: false
+    refresh_factor: 0.001
+    red_noise: false
+    GW_LOCAL_RESCALING:
+      kernel_size:
+      - 5
+      - 5
+      - 5
+      - 5
+      - 5
+      - 10
+      - 10
+      - 10
+      - 15
+      - 15
+    STATSIMDATA:
+      dtav: 180
+      dtwrite: 1800
+      var: u[0,0,0], v[0,0,0]
+PATHS:
+  base_dir: /home/maxf/projects/REFORM/grasp/data_assimilation/ensemble4da
+  whiffle_env: /home/maxf/whiffle_env/whiffle_env25/bin/activate
+  singularity_image: /home/maxf/singularity/images/aspkit-devel_17.1.0.sif
+  era5ens_dir: /home/maxf/projects/REFORM/data/era5/era5_ensemble/netcdf

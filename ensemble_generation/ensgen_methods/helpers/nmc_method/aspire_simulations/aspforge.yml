@@ -1,0 +1,59 @@
+version: "16.0.0"
+aspkit_version: "16.0.0"
+
+timing:
+  inits:
+    [PLACE DATE LIST HERE!!!]
+  start_wrt_init: 0S
+  end_wrt_init: 900S
+
+simulations:
+  "000":
+    domain:
+      N: [256, 256, null]
+      L: [null, null, 7000]  
+      d: [2000, 2000, 25]   
+      c: [3.875, 52.25]
+      
+      fractional_max_terrain_height_wrt_Lz: 0.3
+      z_start_growth_above_terrain: 0.0
+      dzgrowth: 5
+
+
+    data_sources:
+      ls_model: era5an_pl
+      land_use: default
+      land_sea_mask: default
+      dtm: default
+      dsm: default
+      tree_canopy_height: default
+      ground: default
+    
+    ls_coupling: nwp
+    grasp_template: nwp:meso:diagnose_abl_height 
+
+
+    extend_grasp_template:
+      MICROPHYSICS:
+        imicro: 5
+        l_warm: False
+        l_graupel: True
+        l_inflow: False
+        ipreset: 0
+
+
+      STATSIMDATA:
+        dtav: <<adjust>>
+        dtwrite: <<adjust>>
+        lactive: 1
+        var: u[:,:,:], v[:,:,:], qt[:,:,:], Thl[:,:,:]
+
+      STATTFMETMAST:
+        lactive: True
+        dtwrite: 600
+        dtav: 20
+        var: u,v,Thl,qt
+        i: 164
+        j: 113
+        h: 2,10,20,40,80,140,200,250,300,400,500,750,1000,1250,1500,1750,2000,2250,2500,3000,3500,4000
+

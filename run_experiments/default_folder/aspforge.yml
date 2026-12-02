@@ -1,0 +1,89 @@
+version: "17.2.0"
+aspkit_version: "17.2.0"
+
+timing:
+  end_wrt_init: XXXH #24H  <- Exchange this value
+  inits:
+  - 2019/08/27/12
+  start_wrt_init: 0H
+
+
+simulations:
+  "000":
+
+    domain:
+      N: [128, 128, null]
+      L: [null, null, 5000]
+      d: [2000, 2000, 50]
+      c: [4.926, 51.97]
+      
+      fractional_max_terrain_height_wrt_Lz: 0.3
+      z_start_growth_above_terrain: 0.0
+      dzgrowth: 5
+
+
+    data_sources:
+      ls_model: era5an_pl
+      land_use: default
+      land_sea_mask: default
+      dtm: default
+      dsm: default
+      chm: default
+      ground: default
+    
+    ls_coupling: nwp
+    grasp_template: nwp:meso:diagnose_abl_height 
+    
+
+    extend_grasp_template:
+      SGSALT:
+        lnonlocal: true
+
+      MICROPHYSICS:
+        imicro: 5
+        l_warm: False
+        l_graupel: True
+        l_inflow: False
+        ipreset: 0 
+      
+
+      READRESTART:
+        file: graspInRestart.000.nc
+        lactive: 0
+        var: u,v,w,qt,Thl,qr,t_soil,q_soil,up,vp,wp,qtp,Thlp,qrp,t_soilp,q_soilp,nutm,nutb
+
+  
+      WRITERESTART:
+        dtwrite: graspOutRestart.000.nc
+        lactive: 0
+        var: u,v,w,qt,Thl,qr,t_soil,q_soil,up,vp,wp,qtp,Thlp,qrp,t_soilp,q_soilp,nutm,nutb
+
+      
+      STATSIMDATA:
+        dtav: 30
+        dtwrite: 300
+        lactive: 1
+        var: u[0,0,0] #u[:,:,:], v[:,:,:], w[:,:,:], qt[:,:,:], Thl[:,:,:]
+
+
+
+
+    # extend_grasp_template:
+    #   SGSALT:
+        # cg: 7.8
+        # cms: 0.19
+        # chs: 0.19
+        # cmu: 0.42
+        # chu: 0.92
+        # Prt0: 0.95
+        # # Max added this because instability_correction function f(Ri) worked better --> to be tested
+        # lanisotropic: true
+        # istability_correction: 2
+        # as1: 5
+        # as2: 10
+        # au1: 18
+        # blackadar_scale: 40
+        # cs: 0.21
+        # scheme: meso
+        # tke_min: -1
+        # tmax_kick: -1
